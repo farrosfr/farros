@@ -1,7 +1,9 @@
+import blogStats from './blog-stats.json';
+
 export const profile = {
   name: 'Mochammad Farros Fatchur Roji',
   shortName: 'Farros',
-  title: 'System Architect, Full-Stack Developer & Security Researcher',
+  title: 'System Architect & Security Researcher',
   email: 'hello@farrosfr.com',
   cvPath: '/CV_Farros_2026.pdf',
   website: 'https://farrosfr.com',
@@ -306,9 +308,9 @@ export const services = [
 
 export const heroMetrics = [
   { label: 'Production Sites', value: '10+' },
-  { label: 'Security Articles', value: '70+' },
+  { label: 'Articles', value: `${blogStats.totalArticles}` },
   { label: 'Astro Theme', value: '1' },
-  { label: 'Data Experience', value: '5y+' },
+  { label: 'Tech Experience', value: '5y+' },
 ];
 
 export const capabilities = [

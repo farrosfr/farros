@@ -28,9 +28,9 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          if [ -n "$(git status --porcelain src/data/blog-posts.json)" ]; then
-            git add src/data/blog-posts.json
-            git commit -m "chore(blog): sync latest posts from blog.farrosfr.com"
+          if [ -n "$(git status --porcelain src/data/blog-posts.json src/data/blog-stats.json)" ]; then
+            git add src/data/blog-posts.json src/data/blog-stats.json
+            git commit -m "chore(blog): sync latest posts and article count from blog.farrosfr.com"
             git push
           else
             echo "No new blog posts to commit."

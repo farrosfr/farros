@@ -4,6 +4,7 @@ import { resolve, dirname } from 'node:path';
 const API_BASE = 'https://blog.farrosfr.com/api/v1/posts';
 const SITEMAP_URL = 'https://blog.farrosfr.com/sitemap.xml';
 const OUTPUT_FILE = resolve('src/data/blog-posts.json');
+const STATS_FILE = resolve('src/data/blog-stats.json');
 
 // Compliance scrub: strip banned third-party platform brand names and trigger words
 const BANNED_TERMS = [
@@ -129,7 +130,16 @@ async function main() {
   mkdirSync(dirname(OUTPUT_FILE), { recursive: true });
   writeFileSync(OUTPUT_FILE, JSON.stringify(processed, null, 2), 'utf-8');
 
-  console.log(`[sync-blog] Successfully synchronized ${processed.length} posts to ${OUTPUT_FILE}`);
+  const totalArticles = sitemapSlugs && sitemapSlugs.size > 0 ? sitemapSlugs.size : processed.length;
+  const stats = {
+    totalArticles,
+    apiSyncedCount: processed.length,
+    source: SITEMAP_URL,
+    syncedAt: new Date().toISOString(),
+  };
+  writeFileSync(STATS_FILE, JSON.stringify(stats, null, 2) + '\n', 'utf-8');
+
+  console.log(`[sync-blog] Successfully synchronized ${processed.length} posts to ${OUTPUT_FILE} (${totalArticles} total articles in sitemap)`);
   console.log('[sync-blog] Breakdown by year:', years);
   console.log('[sync-blog] Breakdown by category:', categories);
 }
