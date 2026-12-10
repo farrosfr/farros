@@ -41,7 +41,7 @@ const directLinks = [
   title={`Contact | ${profile.shortName}`}
   description="Start a conversation about a web project, security review, data engineering work, or anything else worth a reply."
 >
-  <main class="mx-auto max-w-screen-xl px-4 py-12 sm:px-6 lg:px-8" data-reveal>
+  <div class="py-10 md:py-14" data-reveal>
     <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Contact' }]} class="mb-8" />
     <section class="py-6 md:py-10">
       <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
@@ -192,7 +192,7 @@ const directLinks = [
         </Card>
       </aside>
     </section>
-  </main>
+  </div>
 </BaseLayout>
 
 <script>

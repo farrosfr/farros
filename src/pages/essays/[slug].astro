@@ -47,7 +47,7 @@ const articleJsonLd = {
 ---
 
 <BaseLayout title={`${essay.data.title} | ${profile.shortName}`} description={essay.data.description} ogType="article">
-  <main class="mx-auto max-w-screen-md px-4 py-12 sm:px-6 lg:px-8" data-reveal>
+  <div class="mx-auto max-w-screen-md py-10 md:py-14" data-reveal>
     <Breadcrumbs
       items={[
         { name: 'Home', href: '/' },
@@ -111,7 +111,7 @@ const articleJsonLd = {
         </div>
       </footer>
     </article>
-  </main>
+  </div>
 
   <script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} is:inline />
 </BaseLayout>
