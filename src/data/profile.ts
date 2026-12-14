@@ -322,7 +322,7 @@ export const projects: ProjectEntry[] = [
     filterCategory: 'commerce',
     description: 'Marketplace experience for Indonesia solar energy association commerce needs.',
     details: 'Marketplace storefront for the Indonesian Solar Energy Association (AESI), giving member companies a shared commerce surface for solar products, services, and partner offers. Designed for low-bandwidth browsing and WhatsApp handoff.',
-    stack: ['WordPress', 'WooCommerce'],
+    stack: ['Astro', 'TypeScript', 'Tailwind CSS'],
     outcome: 'Association storefront and product discovery',
     href: 'https://ecommerce.aesi.or.id',
     image: 'ecommerce-aesi-or-id.png',
