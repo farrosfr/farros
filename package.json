@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "test:e2e": "playwright test",
-    "sync:blog": "node scripts/sync-blog.mjs"
+    "sync:blog": "node scripts/sync-blog.mjs",
+    "cv:pdf": "node scripts/generate-cv-pdf.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",

@@ -1,0 +1,453 @@
+---
+import '@fontsource-variable/outfit';
+import '@fontsource-variable/fira-code';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import {
+  awards,
+  capabilities,
+  certificates,
+  experience,
+  featuredProjects,
+  featuredWork,
+  profile,
+} from '../data/profile';
+
+const certificateGroups = [...new Set(certificates.map((item) => item.group))];
+const topProjects = featuredProjects.slice(0, 6);
+const extraWork = featuredWork.filter((item) => item.name !== 'Zenix');
+const cleanUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>CV — {profile.name}</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 10.5mm 12mm;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #ffffff;
+        color: #0f172a;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 9.5pt;
+        line-height: 1.48;
+        -webkit-font-smoothing: antialiased;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .page {
+        max-width: 184mm;
+        margin: 0 auto;
+        padding: 0;
+      }
+
+      @media screen {
+        body {
+          background: #f1f5f9;
+          padding: 24px 16px;
+        }
+        .page {
+          background: #ffffff;
+          padding: 12mm 13mm;
+          max-width: 210mm;
+          box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+          border-radius: 6px;
+        }
+      }
+
+      header {
+        border-top: 3px solid #e11d48;
+        padding-top: 8px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #e2e8f0;
+        margin-bottom: 11px;
+      }
+
+      h1 {
+        font-family: 'Outfit Variable', 'Outfit', sans-serif;
+        font-size: 20pt;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin: 0;
+        color: #0f172a;
+      }
+
+      .subtitle {
+        font-family: 'Outfit Variable', 'Outfit', sans-serif;
+        font-size: 11pt;
+        font-weight: 600;
+        color: #e11d48;
+        margin: 4px 0 8px;
+      }
+
+      .contact-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        font-size: 8.5pt;
+        color: #475569;
+      }
+
+      .contact-row a {
+        color: #334155;
+        text-decoration: none;
+      }
+
+      .contact-row span.sep {
+        color: #cbd5e1;
+      }
+
+      section {
+        margin-bottom: 11px;
+      }
+
+      h2 {
+        font-family: 'Outfit Variable', 'Outfit', sans-serif;
+        font-size: 9.2pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: #e11d48;
+        margin: 0 0 6px;
+        padding-bottom: 3px;
+        border-bottom: 1px solid #e2e8f0;
+        break-after: avoid;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      .summary-text {
+        color: #334155;
+        font-size: 9.3pt;
+      }
+
+      .education-line {
+        margin-top: 6px;
+        font-size: 8.8pt;
+        color: #475569;
+      }
+
+      .education-line strong {
+        color: #0f172a;
+      }
+
+      .exp-list {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .exp-item {
+        break-inside: avoid;
+      }
+
+      .exp-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+      }
+
+      .exp-role {
+        font-family: 'Outfit Variable', 'Outfit', sans-serif;
+        font-size: 10.5pt;
+        font-weight: 700;
+        color: #0f172a;
+        margin: 0;
+      }
+
+      .exp-date {
+        font-family: 'Fira Code Variable', 'Fira Code', monospace;
+        font-size: 8pt;
+        font-weight: 500;
+        color: #64748b;
+        white-space: nowrap;
+      }
+
+      .exp-meta {
+        font-size: 8.8pt;
+        font-weight: 600;
+        color: #475569;
+        margin-top: 1px;
+      }
+
+      .exp-summary {
+        font-size: 8.9pt;
+        color: #334155;
+        margin-top: 3px;
+      }
+
+      ul.bullets {
+        margin: 4px 0 0;
+        padding-left: 15px;
+      }
+
+      ul.bullets li {
+        font-size: 8.8pt;
+        color: #334155;
+        margin-bottom: 2px;
+      }
+
+      .cap-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px 16px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .cap-grid li {
+        font-size: 8.7pt;
+        color: #1e293b;
+        padding-left: 11px;
+        position: relative;
+        break-inside: avoid;
+      }
+
+      .cap-grid li::before {
+        content: '▪';
+        position: absolute;
+        left: 0;
+        color: #e11d48;
+        font-size: 8pt;
+      }
+
+      .project-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 14px;
+      }
+
+      .project-item {
+        break-inside: avoid;
+        padding: 6px 8px;
+        border: 1px solid #e2e8f0;
+        border-radius: 4px;
+        background: #f8fafc;
+      }
+
+      .project-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 6px;
+      }
+
+      .project-name {
+        font-family: 'Outfit Variable', 'Outfit', sans-serif;
+        font-size: 9.4pt;
+        font-weight: 700;
+        color: #0f172a;
+      }
+
+      .project-url {
+        font-family: 'Fira Code Variable', 'Fira Code', monospace;
+        font-size: 7.4pt;
+        color: #64748b;
+        text-decoration: none;
+      }
+
+      .project-desc {
+        font-size: 8.3pt;
+        color: #334155;
+        margin-top: 2px;
+      }
+
+      .project-stack {
+        font-family: 'Fira Code Variable', 'Fira Code', monospace;
+        font-size: 7.3pt;
+        color: #e11d48;
+        margin-top: 3px;
+      }
+
+      .cert-groups {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .cert-row {
+        font-size: 8.6pt;
+        color: #334155;
+        break-inside: avoid;
+      }
+
+      .cert-group-label {
+        font-weight: 700;
+        color: #0f172a;
+      }
+
+      .award-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .award-item {
+        break-inside: avoid;
+      }
+
+      .award-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+      }
+
+      .award-title {
+        font-weight: 700;
+        font-size: 8.9pt;
+        color: #0f172a;
+      }
+
+      .award-meta {
+        font-size: 8.3pt;
+        color: #475569;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <h1>{profile.name}</h1>
+        <p class="subtitle">{profile.title}</p>
+        <div class="contact-row">
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <span class="sep">|</span>
+          <a href={profile.website}>{cleanUrl(profile.website)}</a>
+          <span class="sep">|</span>
+          <a href={profile.github}>{cleanUrl(profile.github)}</a>
+          <span class="sep">|</span>
+          <a href={profile.linkedin}>{cleanUrl(profile.linkedin)}</a>
+          <span class="sep">|</span>
+          <span>Indonesia (UTC+7)</span>
+        </div>
+      </header>
+
+      <main>
+        <section>
+          <h2>Profile</h2>
+          <p class="summary-text">{profile.summary}</p>
+          <p class="education-line">
+            <strong>Education:</strong> B.Sc. in Statistics — Institut Teknologi Sepuluh Nopember (ITS), Surabaya
+          </p>
+        </section>
+
+        <section>
+          <h2>Core Capabilities</h2>
+          <ul class="cap-grid">
+            {capabilities.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <h2>Experience</h2>
+          <div class="exp-list">
+            {experience.map((item) => (
+              <article class="exp-item">
+                <div class="exp-header">
+                  <h3 class="exp-role">{item.role}</h3>
+                  <span class="exp-date">{item.date}</span>
+                </div>
+                <p class="exp-meta">{item.company} — {item.location}</p>
+                <p class="exp-summary">{item.content}</p>
+                {item.bullets.length > 0 && (
+                  <ul class="bullets">
+                    {item.bullets.map((bullet) => (
+                      <li>{bullet}</li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h2>Selected Production Systems &amp; Open Work</h2>
+          <div class="project-list">
+            {topProjects.map((project) => (
+              <div class="project-item">
+                <div class="project-head">
+                  <span class="project-name">{project.name}</span>
+                  <a href={project.href} class="project-url">{cleanUrl(project.href)}</a>
+                </div>
+                <p class="project-desc">{project.description}</p>
+                {project.stack && project.stack.length > 0 && (
+                  <p class="project-stack">{project.stack.join(' · ')}</p>
+                )}
+              </div>
+            ))}
+            {extraWork.map((work) => (
+              <div class="project-item">
+                <div class="project-head">
+                  <span class="project-name">{work.name}</span>
+                  <a href={work.href} class="project-url">{cleanUrl(work.href)}</a>
+                </div>
+                <p class="project-desc">{work.description}</p>
+                <p class="project-stack">{work.type}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h2>Certifications</h2>
+          <div class="cert-groups">
+            {certificateGroups.map((group) => {
+              const items = certificates.filter((c) => c.group === group);
+              return (
+                <div class="cert-row">
+                  <span class="cert-group-label">{group}: </span>
+                  <span>
+                    {items.map((c) => `${c.name} (${c.issuer}, ${c.year})`).join(' · ')}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        <section>
+          <h2>Awards &amp; Honors</h2>
+          <div class="award-list">
+            {awards.map((item) => (
+              <div class="award-item">
+                <div class="award-head">
+                  <span class="award-title">{item.title}</span>
+                  <span class="exp-date">{item.date}</span>
+                </div>
+                <p class="award-meta">{item.issuer} — {item.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

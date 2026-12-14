@@ -13,6 +13,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      filter: (page) => !page.includes('/cv-print'),
       xslURL: '/sitemap.xsl',
       namespaces: {
         news: false,
