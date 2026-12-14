@@ -27,7 +27,7 @@ export const profile = {
     nextSlot: 'Booking engagements starting Q3 2026',
   },
   summary:
-    'Statistics graduate from Institut Teknologi Sepuluh Nopember (ITS) Surabaya. My work bridges fast, accessible web frontend architectures with offensive security research—auditing codebases to eliminate vulnerability classes before they ever reach production.',
+    'Statistics graduate from ITS Surabaya. I build web apps, run data pipelines, and test systems for security bugs before launch.',
 };
 
 // Project screenshots live in /src/assets/projects/. The data layer only
@@ -56,8 +56,8 @@ export const services = [
   {
     title: 'App & Web Architecture',
     slug: 'web-architecture',
-    description: 'High-performance web platforms, Rust & TypeScript backends, and practical AI workflow automation.',
-    detailedDescription: 'I architect static-first web platforms with Astro and TypeScript, high-reliability Rust backend services, and custom AI workflow integrations—focused on clean systems, fast load times, and long-term maintainability.',
+    description: 'Fast web apps, Rust & TypeScript backends, and practical AI workflow automation.',
+    detailedDescription: 'I build static-first websites with Astro and TypeScript, backend services in Rust, and custom AI workflow integrations. Focus is on fast load times, clean code, and systems that are easy to maintain.',
     features: ['Astro, TypeScript & Rust architecture', 'Clean semantic UI & Core Web Vitals', 'Custom AI agents & workflow automation', 'Headless CMS & API integrations'],
     image: '/services/app-architecture.svg',
     category: 'App',
@@ -99,7 +99,7 @@ export const services = [
     title: 'Security Audits & Hardening',
     slug: 'security-review',
     description: 'Offensive web application testing, attack surface reviews, and Linux server hardening.',
-    detailedDescription: 'Hands-on security assessments of web applications, APIs, and Linux infrastructure to uncover vulnerabilities, misconfigurations, and exploit paths before attackers do—paired with practical server and DNS hardening.',
+    detailedDescription: 'Hands-on security testing of web applications, APIs, and Linux servers to find vulnerabilities, misconfigurations, and exploit paths before attackers do. Includes practical server and DNS hardening.',
     features: ['Web application & API pentesting', 'Attack surface & code security review', 'Linux VPS, Docker & Nginx hardening', 'DNS, SPF/DKIM/DMARC & risk roadmap'],
     image: '/services/security-audits.svg',
     category: 'Security',
@@ -141,7 +141,7 @@ export const services = [
     title: 'Data Engineering & ETL',
     slug: 'data-engineering',
     description: 'Automated Python & SQL ETL pipelines, relational data modeling, and clean reporting warehouses.',
-    detailedDescription: 'I write reliable ETL pipelines in Python and SQL, design clean relational schemas, and connect data warehouses to BI dashboards—eliminating brittle spreadsheets and manual exports.',
+    detailedDescription: 'I write reliable ETL pipelines in Python and SQL, design relational schemas, and connect data warehouses to BI dashboards without brittle spreadsheets or manual exports.',
     features: ['ETL pipeline automation (Python, SQL)', 'Relational schema & warehouse modeling', 'BI dashboard & reporting integration', 'Data quality checks & scheduled backfills'],
     image: '/services/data-engineering.svg',
     category: 'Data',
