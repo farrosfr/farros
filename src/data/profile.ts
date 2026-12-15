@@ -202,7 +202,7 @@ export const experience = [
     date: 'Apr 2023 - Present',
     role: 'System Architect',
     company: 'Solar Nusantara',
-    location: 'Yogyakarta',
+    location: 'Yogyakarta (Hybrid)',
     content:
       'Leads architecture and engineering across internal ERP/CRM (app.sonus.id), B2B & association commerce (sonushub.id, shop.kiw.co.id, ecommerce.aesi.or.id), corporate platforms, and Linux/mail infrastructure.',
     bullets: [
