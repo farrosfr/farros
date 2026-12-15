@@ -214,8 +214,8 @@ export const experience = [
   },
   {
     date: '2024 - Present',
-    role: 'Independent System Architect & Vendor',
-    company: 'Enterprise & Freelance Engagements',
+    role: 'Independent Solutions Architect',
+    company: 'Client Engagements',
     location: 'Remote',
     content:
       'Delivers production web systems as an external vendor for enterprise and state-owned subsidiary initiatives, including Slowliv (with PT SSU, a PLN subsidiary) and BNI ATM Training (for PT Multipolar Technology Tbk).',
