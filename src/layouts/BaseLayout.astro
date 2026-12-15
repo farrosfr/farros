@@ -107,6 +107,29 @@ const websiteSchema = {
 
     <meta name="theme-color" content="#09090b" />
 
+    <!-- Google Analytics 4 (G-CYGXKE705K): deferred until idle after load to protect Core Web Vitals -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-CYGXKE705K');
+      window.addEventListener('load', () => {
+        const loadGA = () => {
+          if (document.querySelector('script[data-ga4="G-CYGXKE705K"]')) return;
+          const s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CYGXKE705K';
+          s.setAttribute('data-ga4', 'G-CYGXKE705K');
+          document.head.appendChild(s);
+        };
+        if ('requestIdleCallback' in window) {
+          window.requestIdleCallback(loadGA, { timeout: 2500 });
+        } else {
+          setTimeout(loadGA, 1500);
+        }
+      }, { once: true });
+    </script>
+
     <!-- Cloudflare Web Analytics (opt-in via PUBLIC_CF_ANALYTICS_TOKEN).
          Loaded during browser idle time after window.load to avoid extending critical path latency. -->
     {cfBeaconToken && (
