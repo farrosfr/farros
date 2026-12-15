@@ -1,10 +1,35 @@
 # Cloudflare Pages Redirects
 /sitemap.xml    /sitemap-index.xml    301
 
-# Blog Article, Feed & Vanity Redirects (points to active custom domain)
+# Specific legacy 404 URL fixes (from Google Search Console)
+/blog/threat-modelling-thm-write-up            https://blog.farrosfr.com/p/threat-modelling-tryhackme-write-up  301
+/blog/owasp-top-102021-tryhackme-write-up      https://blog.farrosfr.com/archive                                301
+/p/file-inclusion-tryhackme-write-up           https://blog.farrosfr.com/archive                                301
+/p/file-inclusion-tryhackme-write-up/          https://blog.farrosfr.com/archive                                301
+
+# Legacy blog pagination pages (/blog/1..15 -> Substack archive)
+/blog/1         https://blog.farrosfr.com/archive         301
+/blog/2         https://blog.farrosfr.com/archive         301
+/blog/3         https://blog.farrosfr.com/archive         301
+/blog/4         https://blog.farrosfr.com/archive         301
+/blog/5         https://blog.farrosfr.com/archive         301
+/blog/6         https://blog.farrosfr.com/archive         301
+/blog/7         https://blog.farrosfr.com/archive         301
+/blog/8         https://blog.farrosfr.com/archive         301
+/blog/9         https://blog.farrosfr.com/archive         301
+/blog/10        https://blog.farrosfr.com/archive         301
+/blog/11        https://blog.farrosfr.com/archive         301
+/blog/12        https://blog.farrosfr.com/archive         301
+
+# Legacy Substack / blog routes moved from apex/www to blog.farrosfr.com
 /p/*            https://blog.farrosfr.com/p/:splat        301
+/t/*            https://blog.farrosfr.com/t/:splat        301
+/tags           https://blog.farrosfr.com/archive         301
+/tags/*         https://blog.farrosfr.com/archive         301
 /feed           https://blog.farrosfr.com/feed            301
 /archive        https://blog.farrosfr.com/archive         301
+/leaderboard    https://blog.farrosfr.com/leaderboard     301
+/about          /cv                                       301
 /blog           https://blog.farrosfr.com/                301
-/blog/*         https://blog.farrosfr.com/:splat          301
+/blog/*         https://blog.farrosfr.com/p/:splat        301
 /newsletter     https://blog.farrosfr.com/                301
