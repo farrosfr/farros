@@ -13,7 +13,7 @@ interface Props {
 
 const {
   title = 'Farros FR | System Architect & Security Researcher',
-  description = 'Astro developer, system architect, data engineer, browser extension developer, and cybersecurity writer building practical web and infrastructure systems.',
+  description = 'Mochammad Farros Fatchur Roji — System Architect & Security Researcher in Indonesia. Building fast Astro, TypeScript & Rust web apps, security audits, and ETL data pipelines.',
   ogType = 'website',
 } = Astro.props;
 
@@ -134,10 +134,25 @@ const websiteSchema = {
       '@context': 'https://schema.org',
       '@type': 'Person',
       name: profile.name,
+      alternateName: 'Farros FR',
       url: profile.website,
       email: profile.email,
-      sameAs: [profile.github, profile.linkedin, profile.medium, profile.x],
+      sameAs: [profile.github, profile.linkedin, 'https://blog.farrosfr.com', profile.medium, profile.x],
       jobTitle: profile.title,
+      worksFor: {
+        '@type': 'Organization',
+        name: 'Solar Nusantara',
+      },
+      knowsAbout: [
+        'System Architecture',
+        'Web Application Security',
+        'Penetration Testing',
+        'Astro',
+        'TypeScript',
+        'Rust',
+        'Data Engineering',
+        'ETL Pipelines',
+      ],
       description: profile.summary,
     })} />
 
