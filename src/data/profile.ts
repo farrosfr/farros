@@ -233,7 +233,7 @@ export const experience = [
     content:
       'Publishes practical cybersecurity notes and red-team research on blog.farrosfr.com (Substack) and Medium publications including InfoSec Write-ups, System Weakness, and OSINT Team.',
     bullets: [
-      `Published ${blogStats.totalArticles}+ technical articles across Substack (blog.farrosfr.com) and Medium.`,
+      'Published 100+ technical and cybersecurity articles across Substack (blog.farrosfr.com) and Medium.',
       'Covers offensive web/API security, OSINT, active directory, and defensive hardening.',
     ],
   },
