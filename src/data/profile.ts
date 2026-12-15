@@ -238,7 +238,7 @@ export const experience = [
     ],
   },
   {
-    date: 'Nov 2019 - Apr 2023',
+    date: 'Sep 2019 - Mar 2023',
     role: 'Data Engineer',
     company: 'PT Multipolar Technology Tbk',
     location: 'Tangerang',
@@ -495,6 +495,8 @@ export const featuredWork = [
 ];
 
 export const certificates = [
+  { year: '2026', name: 'Advent of Cyber 2025', issuer: 'TryHackMe', group: 'Cybersecurity' },
+  { year: '2026', name: 'Certified Cybersecurity Educator Professional (CCEP)', issuer: 'Red Team Leaders', group: 'Cybersecurity' },
   { year: '2026', name: 'AI Security', issuer: 'TryHackMe', group: 'Cybersecurity' },
   { year: '2026', name: 'Hacker Holidays', issuer: 'TryHackMe', group: 'Cybersecurity' },
   { year: '2026', name: 'Intermediate SQL Server', issuer: 'DataCamp', group: 'Data/SQL' },
