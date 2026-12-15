@@ -199,49 +199,42 @@ export const capabilities = [
 
 export const experience = [
   {
-    date: 'Jan 2026 - Present',
+    date: 'Apr 2023 - Present',
     role: 'System Architect',
     company: 'Solar Nusantara',
     location: 'Yogyakarta',
     content:
-      'Leads architecture, design, and maintenance for company websites and platforms including solar-nusantara.id, sonus-hub.id, sonus-epc.id, and indonesia-terang.id.',
+      'Leads architecture and engineering across internal ERP/CRM (app.sonus.id), B2B & association commerce (sonushub.id, shop.kiw.co.id, ecommerce.aesi.or.id), corporate platforms, and Linux/mail infrastructure.',
     bullets: [
-      'Defines system architecture, technology stack selection, and long-term scalability.',
-      'Modernizes public web platforms with Astro-focused performance and SEO practices.',
-      'Maintains production websites and platform reliability for renewable energy operations.',
+      'Architected and built internal ERP & CRM (app.sonus.id) in Rust (Axum) and PostgreSQL covering CRM/BOQ, SCM procurement and warehouse, Finance/Treasury, PMO, HR/attendance, and a WhatsApp bot.',
+      'Designed and shipped B2B and association commerce platforms including sonushub.id, shop.kiw.co.id, and ecommerce.aesi.or.id.',
+      'Built and maintains corporate and energy platforms including solar-nusantara.id, aesi.or.id, sonus-epc.id, sonus-hub.id, and indonesia-terang.id.',
+      'Owns Linux VPS hosting, corporate email, database administration, and network reliability across operations.',
+    ],
+  },
+  {
+    date: '2024 - Present',
+    role: 'Independent System Architect & Vendor',
+    company: 'Enterprise & Freelance Engagements',
+    location: 'Remote',
+    content:
+      'Delivers production web systems as an external vendor for enterprise and state-owned subsidiary initiatives, including Slowliv (with PT SSU, a PLN subsidiary) and BNI ATM Training (for PT Multipolar Technology Tbk).',
+    bullets: [
+      'Built Slowliv (slowliv.com) in collaboration with PT SSU (PLN subsidiary) — a multi-vendor agribusiness marketplace for PLN retirees (purnabakti PLN) using Astro SSR and PostgreSQL.',
+      'Integrated Slowliv directly with production shipping APIs (Lalamove, Paxel, RajaOngkir) and ongoing payment gateway workflows.',
+      'Developed the BNI ATM Training microsite (atmtrainingbnicenter.com) as an independent vendor for PT Multipolar Technology Tbk.',
     ],
   },
   {
     date: 'Sep 2023 - Present',
     role: 'Cybersecurity Writer',
-    company: 'Medium',
+    company: 'Substack (blog.farrosfr.com) & Medium',
     location: 'Remote',
     content:
-      'Writes practical cybersecurity notes with a red-team perspective across Medium publications such as InfoSec Write-ups, System Weakness, and OSINT Team.',
-    bullets: ['Published 70+ cybersecurity articles.', 'Focuses on offensive security, OSINT, and applied security learning.'],
-  },
-  {
-    date: 'Sep 2023 - Dec 2025',
-    role: 'Information Technology Engineer',
-    company: 'Solar Nusantara',
-    location: 'Yogyakarta',
-    content:
-      'Designed, installed, maintained, tested, configured, and troubleshot server, mail, website, and networking systems for operational needs.',
+      'Publishes practical cybersecurity notes and red-team research on blog.farrosfr.com (Substack) and Medium publications including InfoSec Write-ups, System Weakness, and OSINT Team.',
     bullets: [
-      'Maintained internal hosting, company websites, mail systems, and supporting infrastructure.',
-      'Handled troubleshooting and configuration work across server, website, and network systems.',
-    ],
-  },
-  {
-    date: 'Apr 2023 - Sep 2023',
-    role: 'Data Specialist',
-    company: 'PT Tripower Solar Nusantara',
-    location: 'Yogyakarta',
-    content:
-      'Led digital-sector responsibilities from database management to corporate and e-commerce website development and maintenance.',
-    bullets: [
-      'Managed database and web operations across corporate and commerce sites.',
-      'Supported product data structure and digital workflow needs.',
+      `Published ${blogStats.totalArticles}+ technical articles across Substack (blog.farrosfr.com) and Medium.`,
+      'Covers offensive web/API security, OSINT, active directory, and defensive hardening.',
     ],
   },
   {
@@ -253,7 +246,7 @@ export const experience = [
       'Served on a Big Data team building ETL flows, data warehouse mappings, internal dashboards, and reporting systems for client analytics.',
     bullets: [
       'Worked with PostgreSQL, SQL Server, NoSQL, Talend, SSIS, IBM Cognos, DevExpress, Tableau, Power BI, Superset, R, and Python.',
-      'Collaborated on data platform applications used for analysis and reporting.',
+      'Collaborated on data platform applications used for enterprise analysis and reporting.',
     ],
   },
 ];
@@ -335,9 +328,9 @@ export const projects: ProjectEntry[] = [
     category: 'Marketplace',
     filterCategory: 'commerce',
     description: 'Multi-vendor marketplace for fresh agricultural produce, hydroponics, and certified local food products.',
-    details: 'A sustainable commerce platform empowering retiree entrepreneurs (mitra purnabakti) and local UMKM producers. Features standardized P-IRT and Halal-certified product discovery, multi-origin courier logistics, store pickup with 4-digit PIN verification, an interactive Green Map for partner farm discovery, and an integrated Asisten AI shopping companion.',
-    stack: ['Astro', 'TypeScript', 'Tailwind CSS', 'Cloudflare', 'AI Integration'],
-    outcome: 'Multi-vendor marketplace, store pickup PIN verification, interactive Green Map, AI assistant',
+    details: 'A sustainable commerce platform built in collaboration with PT SSU (PLN subsidiary) empowering PLN retiree entrepreneurs (mitra purnabakti) and local UMKM producers. Built with Astro SSR and PostgreSQL, featuring direct production shipping API integrations (Lalamove, Paxel, RajaOngkir), store pickup PIN verification, and payment gateway workflows.',
+    stack: ['Astro SSR', 'TypeScript', 'PostgreSQL', 'Tailwind CSS', 'Lalamove & Paxel APIs'],
+    outcome: 'Multi-vendor marketplace, direct Lalamove/Paxel/RajaOngkir shipping APIs, store pickup PIN verification',
     href: 'https://slowliv.com',
     image: 'slowliv-com.png',
     size: 'large',
