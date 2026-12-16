@@ -218,10 +218,10 @@ export const experience = [
     company: 'Client Engagements',
     location: 'Remote',
     content:
-      'Delivers production web systems as an external vendor for enterprise and state-owned subsidiary initiatives, including Slowliv (with PT SSU, a PLN subsidiary) and BNI ATM Training (for PT Multipolar Technology Tbk).',
+      'Delivers production web systems as an external architect for enterprise and state-owned subsidiary initiatives.',
     bullets: [
-      'Built Slowliv (slowliv.com) in collaboration with PT SSU (PLN subsidiary) — a multi-vendor agribusiness marketplace for PLN retirees (purnabakti PLN) using Astro SSR and PostgreSQL.',
-      'Integrated Slowliv directly with production shipping APIs (Lalamove, Paxel, RajaOngkir) and ongoing payment gateway workflows.',
+      'Architected and built a multi-vendor agribusiness marketplace using Astro SSR and PostgreSQL with role-based access control, vendor onboarding, store-pickup PIN verification, and audit logging.',
+      'Integrated direct production logistics and shipping APIs (Lalamove, Paxel, RajaOngkir) with graceful fallback pricing, alongside ongoing payment gateway workflows.',
       'Developed the BNI ATM Training microsite (atmtrainingbnicenter.com) as an independent vendor for PT Multipolar Technology Tbk.',
     ],
   },
@@ -328,7 +328,7 @@ export const projects: ProjectEntry[] = [
     category: 'Marketplace',
     filterCategory: 'commerce',
     description: 'Multi-vendor marketplace for fresh agricultural produce, hydroponics, and certified local food products.',
-    details: 'A sustainable commerce platform built in collaboration with PT SSU (PLN subsidiary) empowering PLN retiree entrepreneurs (mitra purnabakti) and local UMKM producers. Built with Astro SSR and PostgreSQL, featuring direct production shipping API integrations (Lalamove, Paxel, RajaOngkir), store pickup PIN verification, and payment gateway workflows.',
+    details: 'A sustainable commerce platform for local UMKM and agribusiness producers. Built with Astro SSR and PostgreSQL, featuring role-based access control, direct production shipping API integrations (Lalamove, Paxel, RajaOngkir), store pickup PIN verification, and payment gateway workflows.',
     stack: ['Astro SSR', 'TypeScript', 'PostgreSQL', 'Tailwind CSS', 'Lalamove & Paxel APIs'],
     outcome: 'Multi-vendor marketplace, direct Lalamove/Paxel/RajaOngkir shipping APIs, store pickup PIN verification',
     href: 'https://slowliv.com',
